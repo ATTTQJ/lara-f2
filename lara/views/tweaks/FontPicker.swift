@@ -32,6 +32,33 @@ enum styletarget: String, CaseIterable {
     }
 }
 
+private func localizedFontStatus(_ message: String?) -> String {
+    guard let message else { return NSLocalizedString("No logs yet", comment: "") }
+    return message.components(separatedBy: .newlines).map(localizedFontLine).joined(separator: "\n")
+}
+
+private func localizedFontLine(_ message: String) -> String {
+    switch message {
+    case "failed to change font", "failed to change emojis":
+        return NSLocalizedString(message, comment: "")
+    default:
+        let patterns = [
+            "custom font missing: %@",
+            "font changed to %@",
+            "emoji font must be .ttc, got .%@",
+            "emoji changed to %@"
+        ]
+        for pattern in patterns {
+            let prefix = String(pattern.dropLast(2))
+            if message.hasPrefix(prefix) {
+                let value = String(message.dropFirst(prefix.count))
+                return String(format: NSLocalizedString(pattern, comment: ""), value)
+            }
+        }
+        return message
+    }
+}
+
 struct FontPicker: View {
     @ObservedObject var mgr: laramgr
     @State private var showimporter = false
@@ -91,7 +118,7 @@ struct FontPicker: View {
                 Section {
                     Picker("Target Style", selection: $selectedTarget) {
                         ForEach(styletarget.allCases, id: \.self) { target in
-                            Text(target.rawValue).tag(target)
+                            Text(LocalizedStringKey(target.rawValue)).tag(target)
                         }
                     }
                     .pickerStyle(.segmented)
@@ -125,7 +152,7 @@ struct FontPicker: View {
                 }
                 
                 Section {
-                    Text(globallogger.logs.last ?? "No logs yet")
+                    Text(verbatim: localizedFontStatus(globallogger.logs.last))
                         .font(.system(size: 13, design: .monospaced))
                     
                     Button("Respring") {

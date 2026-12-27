@@ -83,7 +83,7 @@ struct ContentView: View {
                     Image(systemName: "xmark.circle")
                 }
             }) {
-                Button((mgr.dsattempted && mgr.dsfailed) ? "Retry Exploit" : "Run Exploit", action: {
+                Button(LocalizedStringKey((mgr.dsattempted && mgr.dsfailed) ? "Retry Exploit" : "Run Exploit"), action: {
                     offsets_init()
                     mgr.run()
                 })

@@ -32,7 +32,7 @@ public struct TerminalHeader: View {
                         .frame(width: 22, height: 22, alignment: .center)
                         .offset(y: 0.5)
                 }
-                Text(text)
+                Text(LocalizedStringKey(text))
                     .fontWeight(.medium)
                     .lineLimit(1)
             }

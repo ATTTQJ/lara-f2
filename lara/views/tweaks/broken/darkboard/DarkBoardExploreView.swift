@@ -192,7 +192,7 @@ private struct GalleryThemeCard: View {
                                   : "arrow.down.circle")
                         }
 
-                        Text(isImported ? "Reimport Theme" : "Import Theme")
+                        Text(isImported ? NSLocalizedString("Reimport Theme", comment: "") : NSLocalizedString("Import Theme", comment: ""))
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)

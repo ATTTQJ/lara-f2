@@ -141,7 +141,7 @@ struct santanderdirview: View {
                 }
             } else if model.shownitems.isEmpty {
                 Section {
-                    Text(model.emptymsg ?? "Directory is empty.")
+                    Text(model.emptymsg ?? NSLocalizedString("Directory is empty.", comment: ""))
                         .foregroundColor(.secondary)
                 }
             } else {
@@ -245,7 +245,7 @@ struct santanderdirview: View {
                         if readsbx {
                             showimport = true
                         } else {
-                            msg = santandermsg(title: "Upload Unavailable", text: "Upload is only supported in SBX mode.")
+                            msg = santandermsg(title: NSLocalizedString("Upload Unavailable", comment: ""), text: "Upload is only supported in SBX mode.")
                         }
                     } label: {
                         Label("Upload File", systemImage: "square.and.arrow.down")
@@ -255,7 +255,7 @@ struct santanderdirview: View {
                         if readsbx {
                             shownewfolder = true
                         } else {
-                            msg = santandermsg(title: "New Folder Unavailable", text: "Creating folders is only supported in SBX mode.")
+                            msg = santandermsg(title: NSLocalizedString("New Folder Unavailable", comment: ""), text: "Creating folders is only supported in SBX mode.")
                         }
                     } label: {
                         Label("New Folder", systemImage: "folder.badge.plus")
@@ -265,7 +265,7 @@ struct santanderdirview: View {
                         if readsbx {
                             shownewfile = true
                         } else {
-                            msg = santandermsg(title: "Create File Unavailable", text: "Creating files is only supported in SBX mode.")
+                            msg = santandermsg(title: NSLocalizedString("Create File Unavailable", comment: ""), text: "Creating files is only supported in SBX mode.")
                         }
                     } label: {
                         Label("Create File", systemImage: "doc.badge.plus")
@@ -327,7 +327,7 @@ struct santanderdirview: View {
                 guard let url = urls.first else { return }
                 upload(url)
             case .failure(let err):
-                msg = santandermsg(title: "Upload Failed", text: err.localizedDescription)
+                msg = santandermsg(title: NSLocalizedString("Upload Failed", comment: ""), text: err.localizedDescription)
             }
         }
         .alert(item: $msg) { msg in
@@ -344,17 +344,17 @@ struct santanderdirview: View {
                 delitem = nil
             }
         } message: {
-            Text("Delete \(delitem?.name ?? "item")?")
+            Text("Delete \(delitem?.name ?? NSLocalizedString("item", comment: ""))?")
         }
         .sheet(item: $infoitem) { entry in
             infosheetcontent(entry: entry)
         }
         .sheet(item: $renameitem) { entry in
             santandernamesheet(
-                title: "Rename",
+                title: NSLocalizedString("Rename", comment: ""),
                 itemname: entry.name,
                 placeholder: entry.name,
-                actiontitle: "Rename"
+                actiontitle: NSLocalizedString("Rename", comment: "")
             ) { newname in
                 rename(entry, newname: newname)
             }
@@ -363,14 +363,14 @@ struct santanderdirview: View {
             santanderchmodsheet(item: entry) { mode in
                 santanderfs.clearImmutableIfPossible(atPath: entry.path)
                 let ok = entry.path.withCString { apfs_mod($0, mode) == 0 }
-                msg = santandermsg(title: "Chmod", text: ok ? "Operation completed." : "Operation failed.")
+                msg = santandermsg(title: NSLocalizedString("Chmod", comment: ""), text: ok ? NSLocalizedString("Operation completed.", comment: "") : NSLocalizedString("Operation failed.", comment: ""))
             }
         }
         .sheet(item: $chownitem) { entry in
             santanderchownsheet(item: entry) { uid, gid in
                 santanderfs.clearImmutableIfPossible(atPath: entry.path)
                 let ok = entry.path.withCString { apfs_own($0, uid, gid) == 0 }
-                msg = santandermsg(title: "Chown", text: ok ? "Operation completed." : "Operation failed.")
+                msg = santandermsg(title: NSLocalizedString("Chown", comment: ""), text: ok ? NSLocalizedString("Operation completed.", comment: "") : NSLocalizedString("Operation failed.", comment: ""))
             }
         }
         .alert("File Manager Info", isPresented: $showvfsinfo) {
@@ -380,10 +380,10 @@ struct santanderdirview: View {
         }
         .sheet(isPresented: $shownewfolder) {
             santandernamesheet(
-                title: "New Folder",
+                title: NSLocalizedString("New Folder", comment: ""),
                 itemname: item.name,
-                placeholder: "New Folder",
-                actiontitle: "Create"
+                placeholder: NSLocalizedString("New Folder", comment: ""),
+                actiontitle: NSLocalizedString("Create", comment: "")
             ) { name in
                 newfolder(name: name)
             }
@@ -441,29 +441,29 @@ struct santanderdirview: View {
 
     private func copy(_ entry: santanderitem) {
         clip.item = santanderclipitem(path: entry.path, isdir: entry.isdir, name: entry.name)
-        msg = santandermsg(title: "Copied", text: entry.name)
+        msg = santandermsg(title: NSLocalizedString("Copied", comment: ""), text: entry.name)
     }
 
     private func rename(_ entry: santanderitem, newname: String) {
         guard readsbx else {
-            msg = santandermsg(title: "Rename Unavailable", text: "Rename is only supported in SBX mode.")
+            msg = santandermsg(title: NSLocalizedString("Rename Unavailable", comment: ""), text: "Rename is only supported in SBX mode.")
             return
         }
 
         let trimmed = newname.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            msg = santandermsg(title: "Rename Failed", text: "Name cannot be empty.")
+            msg = santandermsg(title: NSLocalizedString("Rename Failed", comment: ""), text: NSLocalizedString("Name cannot be empty.", comment: ""))
             return
         }
         guard !trimmed.contains("/") else {
-            msg = santandermsg(title: "Rename Failed", text: "Name cannot contain '/'.")
+            msg = santandermsg(title: NSLocalizedString("Rename Failed", comment: ""), text: NSLocalizedString("Name cannot contain '/'.", comment: ""))
             return
         }
         guard trimmed != entry.name else { return }
 
         let dest = ((entry.path as NSString).deletingLastPathComponent as NSString).appendingPathComponent(trimmed)
         guard !FileManager.default.fileExists(atPath: dest) else {
-            msg = santandermsg(title: "Rename Failed", text: "A file with that name already exists.")
+            msg = santandermsg(title: NSLocalizedString("Rename Failed", comment: ""), text: NSLocalizedString("A file with that name already exists.", comment: ""))
             return
         }
 
@@ -472,29 +472,29 @@ struct santanderdirview: View {
             try FileManager.default.moveItem(atPath: entry.path, toPath: dest)
             model.load(query: query.trimmingCharacters(in: .whitespacesAndNewlines))
         } catch {
-            msg = santandermsg(title: "Rename Failed", text: error.localizedDescription)
+            msg = santandermsg(title: NSLocalizedString("Rename Failed", comment: ""), text: error.localizedDescription)
         }
     }
 
     private func newfolder(name: String) {
         guard readsbx else {
-            msg = santandermsg(title: "New Folder Unavailable", text: "Creating folders is only supported in SBX mode.")
+            msg = santandermsg(title: NSLocalizedString("New Folder Unavailable", comment: ""), text: "Creating folders is only supported in SBX mode.")
             return
         }
 
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            msg = santandermsg(title: "New Folder Failed", text: "Name cannot be empty.")
+            msg = santandermsg(title: NSLocalizedString("New Folder Failed", comment: ""), text: NSLocalizedString("Name cannot be empty.", comment: ""))
             return
         }
         guard !trimmed.contains("/") else {
-            msg = santandermsg(title: "New Folder Failed", text: "Name cannot contain '/'.")
+            msg = santandermsg(title: NSLocalizedString("New Folder Failed", comment: ""), text: NSLocalizedString("Name cannot contain '/'.", comment: ""))
             return
         }
 
         let dest = (item.path as NSString).appendingPathComponent(trimmed)
         guard !FileManager.default.fileExists(atPath: dest) else {
-            msg = santandermsg(title: "New Folder Failed", text: "A file with that name already exists.")
+            msg = santandermsg(title: NSLocalizedString("New Folder Failed", comment: ""), text: NSLocalizedString("A file with that name already exists.", comment: ""))
             return
         }
 
@@ -502,29 +502,29 @@ struct santanderdirview: View {
             try FileManager.default.createDirectory(atPath: dest, withIntermediateDirectories: false, attributes: nil)
             model.load(query: query.trimmingCharacters(in: .whitespacesAndNewlines))
         } catch {
-            msg = santandermsg(title: "New Folder Failed", text: error.localizedDescription)
+            msg = santandermsg(title: NSLocalizedString("New Folder Failed", comment: ""), text: error.localizedDescription)
         }
     }
 
     private func newfile(name: String, text: String) {
         guard readsbx else {
-            msg = santandermsg(title: "Create File Unavailable", text: "Creating files is only supported in SBX mode.")
+            msg = santandermsg(title: NSLocalizedString("Create File Unavailable", comment: ""), text: "Creating files is only supported in SBX mode.")
             return
         }
 
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            msg = santandermsg(title: "Create File Failed", text: "Name cannot be empty.")
+            msg = santandermsg(title: NSLocalizedString("Create File Failed", comment: ""), text: NSLocalizedString("Name cannot be empty.", comment: ""))
             return
         }
         guard !trimmed.contains("/") else {
-            msg = santandermsg(title: "Create File Failed", text: "Name cannot contain '/'.")
+            msg = santandermsg(title: NSLocalizedString("Create File Failed", comment: ""), text: NSLocalizedString("Name cannot contain '/'.", comment: ""))
             return
         }
 
         let dest = (item.path as NSString).appendingPathComponent(trimmed)
         guard !FileManager.default.fileExists(atPath: dest) else {
-            msg = santandermsg(title: "Create File Failed", text: "A file with that name already exists.")
+            msg = santandermsg(title: NSLocalizedString("Create File Failed", comment: ""), text: NSLocalizedString("A file with that name already exists.", comment: ""))
             return
         }
 
@@ -532,19 +532,19 @@ struct santanderdirview: View {
             try Data(text.utf8).write(to: URL(fileURLWithPath: dest), options: .atomic)
             model.load(query: query.trimmingCharacters(in: .whitespacesAndNewlines))
         } catch {
-            msg = santandermsg(title: "Create File Failed", text: error.localizedDescription)
+            msg = santandermsg(title: NSLocalizedString("Create File Failed", comment: ""), text: error.localizedDescription)
         }
     }
 
     private func paste(replace: Bool) {
         guard readsbx else {
-            msg = santandermsg(title: "Paste Unavailable", text: "Paste is only supported in SBX mode.")
+            msg = santandermsg(title: NSLocalizedString("Paste Unavailable", comment: ""), text: "Paste is only supported in SBX mode.")
             return
         }
         guard let clipitem = clip.item else { return }
 
         if clipitem.isdir && (item.path == clipitem.path || item.path.hasPrefix(clipitem.path + "/")) {
-            msg = santandermsg(title: "Paste Failed", text: "Cannot paste a folder into itself.")
+            msg = santandermsg(title: NSLocalizedString("Paste Failed", comment: ""), text: NSLocalizedString("Cannot paste a folder into itself.", comment: ""))
             return
         }
 
@@ -558,7 +558,7 @@ struct santanderdirview: View {
             try FileManager.default.copyItem(atPath: clipitem.path, toPath: dest)
             model.load(query: query.trimmingCharacters(in: .whitespacesAndNewlines))
         } catch {
-            msg = santandermsg(title: "Paste Failed", text: error.localizedDescription)
+            msg = santandermsg(title: NSLocalizedString("Paste Failed", comment: ""), text: error.localizedDescription)
         }
     }
 
@@ -570,18 +570,18 @@ struct santanderdirview: View {
             if ok {
                 model.load(query: query.trimmingCharacters(in: .whitespacesAndNewlines))
             } else {
-                msg = santandermsg(title: "Replace Failed", text: "VFS overwrite failed.")
+                msg = santandermsg(title: NSLocalizedString("Replace Failed", comment: ""), text: "VFS overwrite failed.")
             }
             return
         }
 
         guard readsbx else {
-            msg = santandermsg(title: "Replace Unavailable", text: "Replace is only supported in SBX mode.")
+            msg = santandermsg(title: NSLocalizedString("Replace Unavailable", comment: ""), text: "Replace is only supported in SBX mode.")
             return
         }
 
         if clipitem.isdir && (entry.path == clipitem.path || entry.path.hasPrefix(clipitem.path + "/")) {
-            msg = santandermsg(title: "Replace Failed", text: "Cannot replace with a folder into itself.")
+            msg = santandermsg(title: NSLocalizedString("Replace Failed", comment: ""), text: NSLocalizedString("Cannot replace with a folder into itself.", comment: ""))
             return
         }
 
@@ -592,13 +592,13 @@ struct santanderdirview: View {
             try FileManager.default.copyItem(atPath: clipitem.path, toPath: entry.path)
             model.load(query: query.trimmingCharacters(in: .whitespacesAndNewlines))
         } catch {
-            msg = santandermsg(title: "Replace Failed", text: error.localizedDescription)
+            msg = santandermsg(title: NSLocalizedString("Replace Failed", comment: ""), text: error.localizedDescription)
         }
     }
 
     private func delete(_ entry: santanderitem) {
         guard readsbx else {
-            msg = santandermsg(title: "Delete Unavailable", text: "Delete is only supported in SBX mode.")
+            msg = santandermsg(title: NSLocalizedString("Delete Unavailable", comment: ""), text: "Delete is only supported in SBX mode.")
             return
         }
 
@@ -606,22 +606,22 @@ struct santanderdirview: View {
             try santanderfs.removeItemClearingImmutable(atPath: entry.path)
             model.load(query: query.trimmingCharacters(in: .whitespacesAndNewlines))
         } catch {
-            msg = santandermsg(title: "Delete Failed", text: error.localizedDescription)
+            msg = santandermsg(title: NSLocalizedString("Delete Failed", comment: ""), text: error.localizedDescription)
         }
     }
 
     @MainActor
     private func share(_ entry: santanderitem) {
         guard readsbx else {
-            msg = santandermsg(title: "Share Unavailable", text: "Share is only supported in SBX mode.")
+            msg = santandermsg(title: NSLocalizedString("Share Unavailable", comment: ""), text: "Share is only supported in SBX mode.")
             return
         }
         guard !entry.isdir else {
-            msg = santandermsg(title: "Share Unavailable", text: "Sharing folders is not supported.")
+            msg = santandermsg(title: NSLocalizedString("Share Unavailable", comment: ""), text: NSLocalizedString("Sharing folders is not supported.", comment: ""))
             return
         }
         guard FileManager.default.isReadableFile(atPath: entry.path) else {
-            msg = santandermsg(title: "Share Failed", text: "File is not readable.")
+            msg = santandermsg(title: NSLocalizedString("Share Failed", comment: ""), text: NSLocalizedString("File is not readable.", comment: ""))
             return
         }
 
@@ -630,11 +630,11 @@ struct santanderdirview: View {
 
     private func upload(_ url: URL) {
         guard readsbx else {
-            msg = santandermsg(title: "Upload Unavailable", text: "Upload is only supported in SBX mode.")
+            msg = santandermsg(title: NSLocalizedString("Upload Unavailable", comment: ""), text: "Upload is only supported in SBX mode.")
             return
         }
         guard url.startAccessingSecurityScopedResource() else {
-            msg = santandermsg(title: "Upload Failed", text: "Unable to access selected file.")
+            msg = santandermsg(title: NSLocalizedString("Upload Failed", comment: ""), text: NSLocalizedString("Unable to access selected file.", comment: ""))
             return
         }
         defer { url.stopAccessingSecurityScopedResource() }
@@ -649,7 +649,7 @@ struct santanderdirview: View {
             try FileManager.default.copyItem(at: url, to: URL(fileURLWithPath: dest))
             model.load(query: query.trimmingCharacters(in: .whitespacesAndNewlines))
         } catch {
-            msg = santandermsg(title: "Upload Failed", text: error.localizedDescription)
+            msg = santandermsg(title: NSLocalizedString("Upload Failed", comment: ""), text: error.localizedDescription)
         }
     }
 }

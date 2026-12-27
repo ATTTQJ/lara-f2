@@ -1,0 +1,42 @@
+name: Build Chinese IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [zh-Hans-v1.0.14]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Prepare original build tools
+        run: |
+          xcodebuild -version
+          brew install ldid
+          command -v xcpretty || gem install xcpretty --no-document
+          plutil -lint lara/zh-Hans.lproj/Localizable.strings
+      - name: Build using upstream script
+        run: |
+          set -o pipefail
+          bash scripts/build_ipa.sh 2>&1 | tee xcodebuild.log
+      - name: Check packaged Chinese strings
+        run: |
+          unzip -p build/lara.ipa Payload/lara.app/zh-Hans.lproj/Localizable.strings > build/Chinese-strings.plist
+          plutil -lint build/Chinese-strings.plist
+          plutil -extract 'Font Overwrite' raw -o - build/Chinese-strings.plist
+          cp build/lara.ipa build/lara-f2-v1.0.14-zh-Hans.ipa
+          cd build
+          shasum -a 256 lara-f2-v1.0.14-zh-Hans.ipa > lara-f2-v1.0.14-zh-Hans.ipa.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lara-f2-v1.0.14-zh-Hans
+          path: |
+            build/lara-f2-v1.0.14-zh-Hans.ipa
+            build/lara-f2-v1.0.14-zh-Hans.ipa.sha256
+            xcodebuild.log
+          if-no-files-found: error

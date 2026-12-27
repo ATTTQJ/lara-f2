@@ -23,28 +23,28 @@ struct LiquidGlassView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section(header: HeaderLabel(text: "Applying", icon: "checkmark")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("Applying", comment: ""), icon: "checkmark")) {
                     Button("Apply Tweaks", action: { applyLiquidGlass() })
                     Button("Reset Tweaks", action: { restoreLiquidGlass() })
                 }
                 
-                Section(header: HeaderLabel(text: "Preview", icon: "eye")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("Preview", comment: ""), icon: "eye")) {
                     LiquidGlassPreview(lgDisabled: gpKeyBinding("com.apple.SwiftUI.DisableSolarium"), lgFallback: gpKeyBinding("SolariumForceFallback"))
                         .listRowInsets(EdgeInsets())
                 }
                 
-                Section(header: HeaderLabel(text: "User Interface", icon: "iphone"), footer: Text("Solarium Fallback - This will give all liquid glass elements a gray background.\n\nDisable Liquid Glass - This will actually disable liquid glass, reverting back to the iOS 18 UI, with some major visual bugs (especially in the Control Center).")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("User Interface", comment: ""), icon: "iphone"), footer: Text("Solarium Fallback - This will give all liquid glass elements a gray background.\n\nDisable Liquid Glass - This will actually disable liquid glass, reverting back to the iOS 18 UI, with some major visual bugs (especially in the Control Center).")) {
                     Toggle("Enable Solarium Fallback", isOn: gpKeyBinding("SolariumForceFallback"))
                     Toggle("Disable Liquid Glass", isOn: gpKeyBinding("com.apple.SwiftUI.DisableSolarium"))
                 }
                 
-                Section(header: HeaderLabel(text: "Liquid Glass", icon: "square.on.square.intersection.dashed")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("Liquid Glass", comment: ""), icon: "square.on.square.intersection.dashed")) {
                     Toggle("Disable Specular Motion", isOn: gpKeyBinding("SBDisableSpecularEverywhereUsingLSSAssertion"))
                     Toggle("Disable Outer Refraction", isOn: gpKeyBinding("SolariumDisableOuterRefraction"))
                     Toggle("Disable Solarium HDR", isOn: gpKeyBinding("SolariumAllowHDR", default: true, enable: false))
                 }
                 
-                Section(header: HeaderLabel(text: "Visibility", icon: "loupe")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("Visibility", comment: ""), icon: "loupe")) {
                     Toggle("Ignore Liquid Glass App Build Check", isOn: gpKeyBinding("com.apple.SwiftUI.IgnoreSolariumLinkedOnCheck"))
                     Toggle("Disable Liquid Glass on LS Clock", isOn: gpKeyBinding("SBDisallowGlassTime"))
                     Toggle("Disable Liquid Glass on Dock", isOn: gpKeyBinding("SBDisableGlassDock"))
@@ -71,7 +71,7 @@ struct LiquidGlassView: View {
             
             gpCurrentDict = try NSMutableDictionary(contentsOf: URL(fileURLWithPath: gpCurrentPath), error: ())
         } catch {
-            Alertinator.shared.alert(title: "Failed to load Global Preferences data!", body: "Please restart the app and try again.")
+            Alertinator.shared.alert(title: NSLocalizedString("Failed to load Global Preferences data!", comment: ""), body: NSLocalizedString("Please restart the app and try again.", comment: ""))
         }
     }
     
@@ -82,12 +82,12 @@ struct LiquidGlassView: View {
             let result = mgr.lara_overwritefile(target: gpCurrentPath, data: gpData)
             
             if result.ok {
-                Alertinator.shared.alert(title: "Successfully applied Liquid Glass Tweaks!", body: "Reboot your device to see any changes")
+                Alertinator.shared.alert(title: NSLocalizedString("Successfully applied Liquid Glass Tweaks!", comment: ""), body: NSLocalizedString("Reboot your device to see any changes", comment: ""))
             } else {
                 throw "Overwrite failed: \(result.message)"
             }
         } catch {
-            Alertinator.shared.alert(title: "Failed to enable Liquid Glass Tweaks!", body: "\(error)")
+            Alertinator.shared.alert(title: NSLocalizedString("Failed to enable Liquid Glass Tweaks!", comment: ""), body: "\(error)")
         }
     }
     
@@ -104,7 +104,7 @@ struct LiquidGlassView: View {
                 throw "No Global Prefs file found!"
             }
         } catch {
-            Alertinator.shared.alert(title: "Failed to restore Liquid Glass!", body: "\(error)")
+            Alertinator.shared.alert(title: NSLocalizedString("Failed to restore Liquid Glass!", comment: ""), body: "\(error)")
         }
     }
     

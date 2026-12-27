@@ -401,7 +401,7 @@ private struct OverrideSelectionView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                         VStack(alignment: .leading) {
                             Text(choice.theme.name)
-                            Text(choice.theme.name == manager.iconOverrides[app.bundleIdentifier] ? "Current override" : "Tap to set")
+                            Text(choice.theme.name == manager.iconOverrides[app.bundleIdentifier] ? NSLocalizedString("Current override", comment: "") : NSLocalizedString("Tap to set", comment: ""))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }

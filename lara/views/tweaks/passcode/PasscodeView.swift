@@ -264,7 +264,7 @@ struct PasscodeView: View {
     
     func importPassthmFile(url: URL) {
         processing = true
-        statusMessage = "Importing theme..."
+        statusMessage = NSLocalizedString("Importing theme...", comment: "")
         
         DispatchQueue.global(qos: .userInitiated).async {
             let accessing = url.startAccessingSecurityScopedResource()
@@ -294,7 +294,7 @@ struct PasscodeView: View {
                         selectedKeys[keyId] = imageData
                     }
                     processing = false
-                    statusMessage = "Imported \(extractedKeys.count) key(s)"
+                    statusMessage = String(format: NSLocalizedString("Imported %lld key(s)", comment: ""), Int64(extractedKeys.count))
                 }
             } catch {
                 DispatchQueue.main.async {
@@ -551,7 +551,7 @@ struct PasscodeView: View {
                 }
                 DispatchQueue.main.async {
                     processing = false
-                    statusMessage = "Originals restored"
+                    statusMessage = NSLocalizedString("Originals restored", comment: "")
                 }
             } catch {
                 DispatchQueue.main.async {

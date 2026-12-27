@@ -90,7 +90,7 @@ struct CardView: View {
                 Picker("Replace", selection: $selected) {
                     Text("Select... ").tag(replaceoption?.none)
                     ForEach(replaceoption.allCases) { option in
-                        Text(option.rawValue).tag(Optional(option))
+                        Text(LocalizedStringKey(option.rawValue)).tag(Optional(option))
                     }
                 }
                 .pickerStyle(MenuPickerStyle())
@@ -224,7 +224,7 @@ struct CardView: View {
                 Button("OK") { status = nil }
             }
         } message: {
-            Text(status ?? "")
+            Text(NSLocalizedString(status ?? "", comment: ""))
         }
         .alert("Edit Card Number", isPresented: $shownumbereditor) {
             TextField("Suffix", text: $cardnuminput)
@@ -240,7 +240,7 @@ struct CardView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text(currentcardnum.isEmpty ? "Current suffix: (none)" : "Current suffix: \(currentcardnum)")
+            Text(currentcardnum.isEmpty ? LocalizedStringKey("Current suffix: (none)") : LocalizedStringKey("Current suffix: \(currentcardnum)"))
         }
         .sheet(isPresented: $showimgpicker) {
             ImagePicker(imageData: $pickedimgdata)

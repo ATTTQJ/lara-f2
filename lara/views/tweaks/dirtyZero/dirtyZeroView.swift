@@ -15,7 +15,7 @@ struct dirtyZeroView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section(header: HeaderLabel(text: "Actions", icon: "wrench.and.screwdriver"), footer: Text("All tweaks are done in memory, so if something goes wrong, please reboot your device. Made with love by [jailbreak.party](https://jailbreak.party). This section of tweaks is also available as a [seperate app!](https://github.com/jailbreakdotparty/dirtyZero)")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("Actions", comment: ""), icon: "wrench.and.screwdriver"), footer: Text("All tweaks are done in memory, so if something goes wrong, please reboot your device. Made with love by [jailbreak.party](https://jailbreak.party). This section of tweaks is also available as a [seperate app!](https://github.com/jailbreakdotparty/dirtyZero)")) {
                     Button("Apply Tweaks", action: {
                         applyTweaks()
                     })
@@ -34,11 +34,11 @@ struct dirtyZeroView: View {
     private var ListedTweaksSection: some View {
         ForEach($tweakArray) { $section in
             if (section.name == "Risky Tweaks" && enableRiskyTweaks) || section.name != "Risky Tweaks" {
-                Section(header: HeaderDropdown(text: section.name, icon: section.icon, isExpanded: $section.isExpanded, useItemCount: true, itemCount: section.tweaks.count)) {
+                Section(header: HeaderDropdown(text: NSLocalizedString(section.name, comment: ""), icon: section.icon, isExpanded: $section.isExpanded, useItemCount: true, itemCount: section.tweaks.count)) {
                     if section.isExpanded {
                         ForEach($section.tweaks) { $tweak in
                             if (doubleSystemVersion() >= tweak.minSupportedVersion && doubleSystemVersion() <= tweak.maxSupportedVersion) || weonadebugbuild_pjbweouttahereexclamationmark {
-                                PlainToggle(text: tweak.name, icon: tweak.icon, isOn: $tweak.isOn)
+                                PlainToggle(text: NSLocalizedString(tweak.name, comment: ""), icon: tweak.icon, isOn: $tweak.isOn)
                             }
                         }
                     }

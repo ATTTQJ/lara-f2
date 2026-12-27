@@ -70,7 +70,7 @@ struct santanderinfosheet: View {
                     }
                 }
                 
-                Section(header: HeaderLabel(text: "File Information", icon: "info.circle")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("File Information", comment: ""), icon: "info.circle")) {
                     LabeledContent("UTType") {
                         Text(file.uttype)
                     }
@@ -85,7 +85,7 @@ struct santanderinfosheet: View {
                     }
                 }
                 
-                Section(header: HeaderLabel(text: "Permissions", icon: "shield")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("Permissions", comment: ""), icon: "shield")) {
                     LabeledContent("POSIX Permissions") {
                         Text(file.posixPerms)
                     }

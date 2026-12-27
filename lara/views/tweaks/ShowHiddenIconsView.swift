@@ -19,7 +19,7 @@ struct ShowHiddenIconsView: View {
     var body: some View {
         List {
             Section(
-                header: HeaderLabel(text: "Home Screen", icon: "app.badge"),
+                header: HeaderLabel(text: NSLocalizedString("Home Screen", comment: ""), icon: "app.badge"),
                 footer: Text("Inspired by Nugget's \"Show Hidden Icons on Home Screen\" tweak. Writes SBIconVisibility to GlobalPreferences. This may not take effect until SpringBoard's Application State DB is rebuilt.")
             ) {
                 Toggle("Show Hidden Icons", isOn: Binding(
@@ -31,14 +31,14 @@ struct ShowHiddenIconsView: View {
                 HStack {
                     Text("Preference")
                     Spacer()
-                    Text(isEnabled ? "Enabled" : "Disabled")
+                    Text(isEnabled ? NSLocalizedString("Enabled", comment: "") : NSLocalizedString("Disabled", comment: ""))
                         .foregroundColor(isEnabled ? .green : .secondary)
                         .monospaced()
                 }
             }
 
             Section(
-                header: HeaderLabel(text: "Actions", icon: "wrench.and.screwdriver"),
+                header: HeaderLabel(text: NSLocalizedString("Actions", comment: ""), icon: "wrench.and.screwdriver"),
                 footer: Text("Refresh only reloads the current SBIconVisibility value from GlobalPreferences. It does not rebuild SpringBoard caches.")
             ) {
                 Button {

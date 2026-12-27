@@ -14,7 +14,7 @@ struct TweaksView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section(header: HeaderLabel(text: "SpringBoard", icon: "house")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("SpringBoard", comment: ""), icon: "house")) {
                     NavigationLink("RemoteCall Customizer", destination: RemoteView(mgr: mgr))
                         .disabled(!mgr.rcready)
                     NavigationLink("Liquid Glass", destination: LiquidGlassView())
@@ -23,12 +23,12 @@ struct TweaksView: View {
                         .disabled(!mgr.vfsready)
                 }
                 
-                Section(header: HeaderLabel(text: "Lock Screen", icon: "lock")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("Lock Screen", comment: ""), icon: "lock")) {
                     NavigationLink("Passcode Theme", destination: PasscodeView(mgr: mgr))
                         .disabled(!mgr.sbxready)
                 }
                 
-                Section(header: HeaderLabel(text: "Apps", icon: "app")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("Apps", comment: ""), icon: "app")) {
                     NavigationLink("Card Overwrite", destination: CardView())
                         .disabled(!mgr.vfsready)
                     NavigationLink("App Decrypt", destination: DecryptView())
@@ -41,7 +41,7 @@ struct TweaksView: View {
                         .disabled(!mgr.sbxready)
                 }
                 
-                Section(header: HeaderLabel(text: "User Interface", icon: "eye")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("User Interface", comment: ""), icon: "eye")) {
                     NavigationLink("dirtyZero", destination: dirtyZeroView())
                         .disabled(!mgr.vfsready)
                     NavigationLink("Show Hidden Icons", destination: ShowHiddenIconsView(mgr: mgr))
@@ -54,7 +54,7 @@ struct TweaksView: View {
                         .disabled(!mgr.sbxready || !mgr.vfsready)
                 }
                 
-                Section(header: HeaderLabel(text: "System", icon: "gear")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("System", comment: ""), icon: "gear")) {
                     NavigationLink("VarClean", destination: VarCleanView())
                         .disabled(!mgr.sbxready)
                     NavigationLink("Custom Overwrite", destination: CustomView(mgr: mgr))
@@ -63,7 +63,7 @@ struct TweaksView: View {
                     NavigationLink("Screen Time", destination: ScreenTimeView(mgr: mgr))
                 }
                 
-                Section(header: HeaderLabel(text: "Broken", icon: "exclamationmark.triangle.fill")) {
+                Section(header: HeaderLabel(text: NSLocalizedString("Broken", comment: ""), icon: "exclamationmark.triangle.fill")) {
                     NavigationLink("DarkBoard", destination: DarkBoardView())
                         .disabled(true)
                 }
