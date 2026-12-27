@@ -1,0 +1,46 @@
+name: Build Chinese IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [zh-Hans-v1.0.17]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Check upstream localization resources
+        run: |
+          xcodebuild -version
+          plutil -lint lara/{en,zh-Hans,zh-Hant}.lproj/Localizable.strings
+      - name: Build upstream Release
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild -project lara.xcodeproj -scheme lara -configuration Release -sdk iphoneos             -derivedDataPath "$PWD/build/DerivedData" build CODE_SIGNING_ALLOWED=NO             2>&1 | tee build/xcodebuild.log
+      - name: Verify and package IPA
+        run: |
+          set -euo pipefail
+          APP="$PWD/build/DerivedData/Build/Products/Release-iphoneos/lara.app"
+          plutil -lint "$APP"/{en,zh-Hans,zh-Hant}.lproj/Localizable.strings
+          test "$(plutil -extract CFBundleShortVersionString raw -o - "$APP/Info.plist")" = "1.0.17"
+          test "$(plutil -extract CFBundleVersion raw -o - "$APP/Info.plist")" = "18"
+          plutil -extract 'Font Overwrite' raw -o - "$APP/zh-Hans.lproj/Localizable.strings"
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          cd build
+          zip -qry lara-f2-v1.0.17-zh-Hans.ipa Payload
+          shasum -a 256 lara-f2-v1.0.17-zh-Hans.ipa > lara-f2-v1.0.17-zh-Hans.ipa.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lara-f2-v1.0.17-zh-Hans
+          path: |
+            build/lara-f2-v1.0.17-zh-Hans.ipa
+            build/lara-f2-v1.0.17-zh-Hans.ipa.sha256
+            build/xcodebuild.log
+          if-no-files-found: error
