@@ -73,7 +73,7 @@ struct ContentView: View {
                             ProgressView()
                         }
                         if !mgr.dsstatus.isEmpty {
-                            Text(mgr.dsstatus)
+                            Text(LocalizedStringKey(mgr.dsstatus))
                                 .font(.caption2)
                                 .foregroundColor(.secondary)
                                 .multilineTextAlignment(.trailing)
@@ -95,7 +95,7 @@ struct ContentView: View {
                 }
             }
             if !mgr.dsstatus.isEmpty && !mgr.dsready && !mgr.dsrunning {
-                Text(mgr.dsstatus)
+                Text(LocalizedStringKey(mgr.dsstatus))
                     .font(.footnote)
                     .foregroundColor(mgr.dsfailed ? .red : .secondary)
             }

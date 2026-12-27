@@ -41,9 +41,9 @@ struct VarCleanView: View {
     var body: some View {
         List {
             Section("Status") {
-                Text(cleanupok
+                Text(LocalizedStringKey(cleanupok
                      ? "Cleanup enabled via sandbox escape."
-                     : "Detection only. Escape the sandbox to delete matched paths.")
+                     : "Detection only. Escape the sandbox to delete matched paths."))
                     .foregroundColor(.secondary)
 
                 if let statusmsg, !statusmsg.isEmpty {
@@ -105,7 +105,7 @@ struct VarCleanView: View {
                 }
                 .disabled(isrefreshing || isdeleting)
 
-                Button(selectedcount == 0 ? "Select All" : "Clear") {
+                Button(LocalizedStringKey(selectedcount == 0 ? "Select All" : "Clear")) {
                     toggleselection()
                 }
                 .disabled(!cleanupok || groups.isEmpty || isdeleting)
@@ -125,7 +125,7 @@ struct VarCleanView: View {
                 Task { await deleteselected() }
             }
         } message: {
-            Text("Delete \(selectedcount) matched path\(selectedcount == 1 ? "" : "s")?")
+            Text("Delete \(selectedcount) matched paths?")
         }
     }
 
