@@ -134,12 +134,12 @@ struct santandernamesheet: View {
         NavigationStack {
             Form {
                 Section(itemname) {
-                    TextField(placeholder, text: $name)
+                    TextField(LocalizedStringKey(placeholder), text: $name)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                 }
             }
-            .navigationTitle(title)
+            .navigationTitle(LocalizedStringKey(title))
             .navigationBarTitleDisplayMode(.inline)
             .onAppear {
                 if name.isEmpty {
@@ -153,7 +153,7 @@ struct santandernamesheet: View {
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(actiontitle) {
+                    Button(LocalizedStringKey(actiontitle)) {
                         apply(name)
                         dismiss()
                     }
